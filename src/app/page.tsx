@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -205,14 +206,60 @@ const translations: Record<Language, TranslationItem> = {
 };
 
 const skills = [
-  { name: "HTML / CSS", group: "Development", level: "01" },
-  { name: "JavaScript", group: "Development", level: "02" },
-  { name: "TypeScript", group: "Development", level: "03" },
-  { name: "Next.js", group: "Development", level: "04" },
-  { name: "Adobe Photoshop", group: "Design", level: "05" },
-  { name: "Adobe Illustrator", group: "Design", level: "06" },
-  { name: "Figma", group: "Design", level: "07" },
-  { name: "CorelDRAW", group: "Design", level: "08" },
+  {
+    name: "HTML5",
+    group: "Development",
+    level: "01",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+  },
+  {
+    name: "CSS3",
+    group: "Development",
+    level: "02",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  },
+  {
+    name: "JavaScript",
+    group: "Development",
+    level: "03",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+  },
+  {
+    name: "TypeScript",
+    group: "Development",
+    level: "04",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+  },
+ {
+  name: "Next.js",
+  group: "Development",
+  level: "05",
+  icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
+},
+  {
+    name: "Adobe Photoshop",
+    group: "Design",
+    level: "06",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg",
+  },
+  {
+    name: "Adobe Illustrator",
+    group: "Design",
+    level: "07",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg",
+  },
+  {
+    name: "Figma",
+    group: "Design",
+    level: "08",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg",
+  },
+  {
+    name: "CorelDRAW",
+    group: "Design",
+    level: "09",
+    icon: "https://cdn.jsdelivr.net/npm/simple-icons@16.37.0/icons/coreldraw.svg",
+  },
 ];
 
 const navIds = ["home", "about", "skills", "projects", "contact"] as const;
@@ -590,7 +637,7 @@ export default function Home() {
           <h2 className="text-4xl font-black md:text-5xl">{t.skillsTitle}</h2>
           <p className="mt-4 text-slate-400">{t.skillsText}</p>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {skills.map((skill, i) => (
               <motion.div
                 key={skill.name}
@@ -599,16 +646,38 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
                 whileHover={reduceMotion ? {} : { y: -7 }}
-                className="group rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent p-6 transition hover:border-blue-400/40 hover:shadow-[0_10px_40px_rgba(37,99,235,0.12)]"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-6 transition duration-300 hover:border-blue-400/40 hover:shadow-[0_10px_40px_rgba(37,99,235,0.15)]"
               >
-                <div className="mb-7 flex items-center justify-between">
-                  <Code2 className="text-blue-300" size={25} />
+                <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl transition group-hover:bg-blue-500/20" />
+
+                <div className="relative mb-7 flex items-center justify-between">
+                  <div className="flex h-[76px] w-[76px] items-center justify-center rounded-2xl border border-white/10 bg-[#334155] p-4 shadow-inner">
+                    <img
+                      src={skill.icon}
+                      alt={`${skill.name} logo`}
+                      loading="lazy"
+                      className={`h-full w-full object-contain transition duration-300 group-hover:scale-110 ${
+                        "invert" in skill && skill.invert ? "brightness-0 invert" : ""
+                      }`}
+                    />
+                  </div>
+
                   <span className="font-mono text-xs text-slate-600">
                     {skill.level}
                   </span>
                 </div>
-                <h3 className="font-bold text-slate-200">{skill.name}</h3>
-                <p className="mt-2 text-xs text-slate-500">{skill.group}</p>
+
+                <h3 className="relative text-lg font-bold text-slate-100 transition group-hover:text-blue-300">
+                  {skill.name}
+                </h3>
+
+                <p className="relative mt-2 text-xs tracking-wider text-slate-500">
+                  {skill.group}
+                </p>
+
+                <div className="relative mt-5 h-px w-full bg-white/10">
+                  <div className="h-px w-0 bg-gradient-to-r from-blue-400 to-cyan-300 transition-all duration-500 group-hover:w-full" />
+                </div>
               </motion.div>
             ))}
           </div>
