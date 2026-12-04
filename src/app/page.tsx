@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -17,11 +16,13 @@ import {
   Layers3,
   Globe,
   FileText,
+  ShieldCheck,
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
 
 type Language = "hy" | "en" | "ru";
+type ProjectCategory = "websites" | "games" | "design" | "other";
 
 type Project = {
   id: string;
@@ -31,7 +32,7 @@ type Project = {
   description_hy: string | null;
   description_en: string | null;
   description_ru: string | null;
-  category: "websites" | "games" | "design" | "other";
+  category: ProjectCategory;
   external_url: string | null;
   file_url: string | null;
   thumbnail_url: string | null;
@@ -40,13 +41,45 @@ type Project = {
   sort_order: number;
 };
 
-const translations = {
+type TranslationItem = {
+  home: string;
+  about: string;
+  skills: string;
+  projects: string;
+  contact: string;
+  admin: string;
+  hello: string;
+  name: string;
+  role: string;
+  description: string;
+  explore: string;
+  aboutTitle: string;
+  aboutText: string;
+  skillsTitle: string;
+  skillsText: string;
+  projectsTitle: string;
+  projectsText: string;
+  emptyTitle: string;
+  emptyText: string;
+  loading: string;
+  error: string;
+  openProject: string;
+  contactTitle: string;
+  contactText: string;
+  write: string;
+  footer: string;
+  categories: [string, string, string];
+  categoryLabels: Record<ProjectCategory, string>;
+};
+
+const translations: Record<Language, TranslationItem> = {
   hy: {
     home: "Գլխավոր",
     about: "Իմ մասին",
     skills: "Հմտություններ",
     projects: "Նախագծեր",
     contact: "Կապ",
+    admin: "Ադմին",
     hello: "Բարի Գալուստ",
     name: "ԹԱԴԵՎՈՍ ԾԱՏՈՒՐՅԱՆ",
     role: "Front-end Developer & Graphic Designer",
@@ -89,6 +122,7 @@ const translations = {
     skills: "Skills",
     projects: "Projects",
     contact: "Contact",
+    admin: "Admin",
     hello: "Wellcome",
     name: "TADEVOS TSATURYAN",
     role: "Front-end Developer & Graphic Designer",
@@ -131,6 +165,7 @@ const translations = {
     skills: "Навыки",
     projects: "Проекты",
     contact: "Контакты",
+    admin: "Админ",
     hello: "Добро пожаловать",
     name: "ТАДЕВОС ЦАТУРЯН",
     role: "Front-end Developer & Graphic Designer",
@@ -181,6 +216,7 @@ const skills = [
 ];
 
 const navIds = ["home", "about", "skills", "projects", "contact"] as const;
+const icons = [Code2, Palette, Gamepad2];
 
 export default function Home() {
   const [lang, setLang] = useState<Language>("hy");
@@ -251,8 +287,6 @@ export default function Home() {
     },
   };
 
-  const icons = [Code2, Palette, Gamepad2];
-
   return (
     <main className="min-h-screen overflow-hidden bg-[#050B18] text-white">
       {/* Background effects */}
@@ -284,6 +318,14 @@ export default function Home() {
                 {t[id]}
               </a>
             ))}
+
+            <a
+              href="/admin/login"
+              className="flex items-center gap-2 rounded-lg border border-blue-400/25 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-300 transition hover:border-blue-400/50 hover:bg-blue-500/20 hover:text-white"
+            >
+              <ShieldCheck size={16} />
+              {t.admin}
+            </a>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -307,6 +349,7 @@ export default function Home() {
               className="rounded-lg border border-white/10 p-2 lg:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle navigation"
+              aria-expanded={menuOpen}
             >
               {menuOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
@@ -325,6 +368,15 @@ export default function Home() {
                 {t[id]}
               </a>
             ))}
+
+            <a
+              href="/admin/login"
+              onClick={() => setMenuOpen(false)}
+              className="mt-2 flex items-center gap-2 rounded-lg border border-blue-400/25 bg-blue-500/10 px-4 py-3 text-sm font-semibold text-blue-300 transition hover:bg-blue-500/20 hover:text-white"
+            >
+              <ShieldCheck size={17} />
+              {t.admin}
+            </a>
           </nav>
         )}
       </header>
@@ -508,7 +560,7 @@ export default function Home() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
               {t.categories.map((category, i) => {
-                const Icon = icons[i];
+                const Icon = icons[i] ?? Sparkles;
                 return (
                   <div
                     key={category}
