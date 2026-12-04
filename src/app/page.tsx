@@ -89,7 +89,7 @@ const translations = {
     skills: "Skills",
     projects: "Projects",
     contact: "Contact",
-    hello: "Hello, I'm",
+    hello: "Wellcome",
     name: "TADEVOS TSATURYAN",
     role: "Front-end Developer & Graphic Designer",
     description:
@@ -131,7 +131,7 @@ const translations = {
     skills: "Навыки",
     projects: "Проекты",
     contact: "Контакты",
-    hello: "Привет, я",
+    hello: "Добро пожаловать",
     name: "ТАДЕВОС ЦАТУРЯН",
     role: "Front-end Developer & Graphic Designer",
     description:
