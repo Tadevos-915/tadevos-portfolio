@@ -47,7 +47,7 @@ const translations = {
     skills: "Հմտություններ",
     projects: "Նախագծեր",
     contact: "Կապ",
-    hello: "Ողջույն, ես եմ",
+    hello: "Բարի Գալուստ",
     name: "ԹԱԴԵՎՈՍ ԾԱՏՈՒՐՅԱՆ",
     role: "Front-end Developer & Graphic Designer",
     description:
@@ -496,7 +496,6 @@ export default function Home() {
           variants={reveal}
           className="mx-auto max-w-7xl"
         >
-          <p className="mb-3 font-mono text-sm text-blue-400">01 / ABOUT</p>
           <h2 className="text-4xl font-black md:text-5xl">{t.aboutTitle}</h2>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
@@ -536,7 +535,6 @@ export default function Home() {
           variants={reveal}
           className="mx-auto max-w-7xl"
         >
-          <p className="mb-3 font-mono text-sm text-blue-400">02 / EXPERTISE</p>
           <h2 className="text-4xl font-black md:text-5xl">{t.skillsTitle}</h2>
           <p className="mt-4 text-slate-400">{t.skillsText}</p>
 
@@ -574,7 +572,6 @@ export default function Home() {
           variants={reveal}
           className="mx-auto max-w-7xl"
         >
-          <p className="mb-3 font-mono text-sm text-blue-400">03 / PORTFOLIO</p>
           <h2 className="text-4xl font-black md:text-5xl">{t.projectsTitle}</h2>
           <p className="mt-4 text-slate-400">{t.projectsText}</p>
 
@@ -705,7 +702,7 @@ export default function Home() {
           variants={reveal}
           className="mx-auto max-w-7xl rounded-3xl border border-blue-400/20 bg-gradient-to-br from-blue-600/15 via-[#0b1930] to-cyan-500/[0.06] p-8 text-center md:p-16"
         >
-          <p className="mb-4 font-mono text-sm text-cyan-300">04 / CONTACT</p>
+          <p className="mb-4 font-mono text-sm text-cyan-300">Get in Touch</p>
           <h2 className="text-3xl font-black md:text-5xl">{t.contactTitle}</h2>
           <p className="mx-auto mt-6 max-w-xl leading-8 text-slate-400">
             {t.contactText}
