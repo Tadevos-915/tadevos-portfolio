@@ -230,12 +230,12 @@ const skills = [
     level: "04",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
   },
- {
-  name: "Next.js",
-  group: "Development",
-  level: "05",
-  icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
-},
+  {
+    name: "Next.js",
+    group: "Development",
+    level: "05",
+    icon: "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
+  },
   {
     name: "Adobe Photoshop",
     group: "Design",
@@ -587,7 +587,10 @@ export default function Home() {
       </section>
 
       {/* About */}
-      <section id="about" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10">
+      <section
+        id="about"
+        className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10"
+      >
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -626,7 +629,10 @@ export default function Home() {
       </section>
 
       {/* Skills */}
-      <section id="skills" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10">
+      <section
+        id="skills"
+        className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10"
+      >
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -656,9 +662,8 @@ export default function Home() {
                       src={skill.icon}
                       alt={`${skill.name} logo`}
                       loading="lazy"
-                      className={`h-full w-full object-contain transition duration-300 group-hover:scale-110 ${
-                        "invert" in skill && skill.invert ? "brightness-0 invert" : ""
-                      }`}
+                      decoding="async"
+                      className="h-full w-full object-contain transition duration-300 group-hover:scale-110"
                     />
                   </div>
 
@@ -685,15 +690,15 @@ export default function Home() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={reveal}
-          className="mx-auto max-w-7xl"
-        >
-          <h2 className="text-4xl font-black md:text-5xl">{t.projectsTitle}</h2>
+      <section
+        id="projects"
+        className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10"
+      >
+        {/* Այս բաժնի հիմնական բովանդակությունն այլևս կախված չէ whileInView-ից */}
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-4xl font-black md:text-5xl">
+            {t.projectsTitle}
+          </h2>
           <p className="mt-4 text-slate-400">{t.projectsText}</p>
 
           <div className="mt-10">
@@ -720,8 +725,8 @@ export default function Home() {
                 </p>
               </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {projects.map((project, index) => {
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {projects.map((project) => {
                   const title =
                     project[`title_${lang}`] || project.title_en;
 
@@ -745,6 +750,7 @@ export default function Home() {
                             src={project.thumbnail_url}
                             alt={title}
                             loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                           />
                         ) : (
@@ -786,11 +792,8 @@ export default function Home() {
                   return (
                     <motion.article
                       key={project.id}
-                      initial={{ opacity: 0, y: 25 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.08 }}
-                      whileHover={reduceMotion ? {} : { y: -7 }}
+                      initial={false}
+                      whileHover={reduceMotion ? undefined : { y: -7 }}
                       className="group overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-white/[0.02] transition hover:border-blue-400/40 hover:shadow-[0_15px_45px_rgba(37,99,235,0.12)]"
                     >
                       {projectLink ? (
@@ -811,11 +814,14 @@ export default function Home() {
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Contact */}
-      <section id="contact" className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10">
+      <section
+        id="contact"
+        className="relative z-10 scroll-mt-24 px-5 py-28 md:px-10"
+      >
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -843,7 +849,10 @@ export default function Home() {
             <a href="tel:095677123" className="hover:text-blue-300">
               095 677 123
             </a>
-            <a href="mailto:tadevos517@gmail.com" className="hover:text-blue-300">
+            <a
+              href="mailto:tadevos517@gmail.com"
+              className="hover:text-blue-300"
+            >
               tadevos517@gmail.com
             </a>
           </div>
